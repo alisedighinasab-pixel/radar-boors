@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رادار بورس | رادار زندهٔ بورس و فرابورس</title>
+<meta name="description" content="اپ شخصی تحلیل بورس و فرابورس ایران: رادار زنده، قدرت خریدار حقیقی، ورود پول، بنیادی کدال، سناریو و نمودار تکنیکال">
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#0f2040">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◎</span><div><strong>رادار بورس</strong><small>بورس و فرابورس ایران</small></div></div>
+  <div class="top-tools">
+    <label class="search"><span>⌕</span><input id="q" type="search" placeholder="جست‌وجوی نماد…" aria-label="جست‌وجوی نماد"></label>
+    <button id="themeBtn" class="icon-btn" title="حالت روشن/تاریک" aria-label="تغییر تم">🌗</button>
+    <span id="jalaliDate" class="date"></span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="صفحات اصلی">
+    <button data-page="dash" class="active">داشبورد بازار</button>
+    <button data-page="radar">رادار زنده</button>
+    <button data-page="fund">تحلیل بنیادی</button>
+    <button data-page="scen">پیش‌بینی سناریویی</button>
+    <button data-page="chart">نمودار</button>
+    <button data-page="watch">دیده‌بان شخصی</button>
+    <button data-page="alerts">تاریخچهٔ هشدارها</button>
+    <button data-page="settings">منابع و تنظیمات</button>
+    <div class="mode-box">
+      <label><input type="checkbox" id="testMode"> دادهٔ آزمایشی (برچسب‌دار)</label>
+      <button id="seedBtn" class="btn ghost">ساخت دادهٔ تست برای آزمایش مسیر</button>
+      <p class="muted">دادهٔ واقعی و آزمایشی کاملاً جدا هستند. دادهٔ ناموجود «—» است.</p>
+    </div>
+  </nav>
+
+  <main>
+    <section id="page-dash" class="page active">
+      <div class="hero"><div><h1>رادار زندهٔ بازار امروز</h1><p id="marketState">در حال دریافت وضعیت بازار…</p></div><div id="marketClock" class="clock">—</div></div>
+      <div id="statCards" class="cards"></div>
+      <div class="panel"><h2>وضعیت منابع داده</h2><div id="sourceTable" class="table-wrap">در حال دریافت…</div></div>
+      <div class="grid2">
+        <div class="panel"><h2>بیشترین قدرت خریدار حقیقی</h2><div id="topPower"></div></div>
+        <div class="panel"><h2>بهترین فرصت ورود (امتیاز توضیح‌پذیر)</h2><div id="topOpp"></div></div>
+      </div>
+    </section>
+
+    <section id="page-radar" class="page">
+      <h1>رادار زنده</h1>
+      <div class="filters panel">
+        <label>حداقل قدرت خریدار <input id="fPower" type="number" step="0.1" value="2"></label>
+        <label>حداقل ارزش معاملات (میلیارد ریال) <input id="fValue" type="number" value="500"></label>
+        <label>فقط نماد بدون صف خرید قفل <input type="checkbox" id="fNoLock" checked></label>
+        <label>صنعت <select id="fIndustry"><option value="">همهٔ صنایع</option><option>بانک</option><option>پتروشیمی</option><option>فلزات اساسی</option><option>خودرو</option></select></label>
+        <button id="applyFilters" class="btn">اعمال فیلتر</button>
+      </div>
+      <div class="tabs"><button id="tabPower" class="tab active">بیشترین قدرت خریدار</button><button id="tabOpp" class="tab">بهترین فرصت ورود</button></div>
+      <div id="radarTable" class="panel">در حال دریافت…</div>
+      <p class="muted">فرمول‌ها: قدرت خریدار = سرانهٔ خرید حقیقی ÷ سرانهٔ فروش حقیقی؛ سرانه = ارزش÷تعداد افراد. ورود پول هوشمند فقط «نشانهٔ احتمالی» است، نه اثبات فعالیت معامله‌گر خاص.</p>
+    </section>
+
+    <section id="page-fund" class="page">
+      <h1>تحلیل بنیادی کدال</h1>
+      <div class="panel">
+        <label>نماد <input id="fundSymbol" placeholder="مثلاً فولاد"></label>
+        <button id="fundBtn" class="btn">بارگذاری گزارش‌های کدال</button>
+        <div id="fundOut" class="muted" style="margin-top:12px">گزارشی بارگذاری نشده است. برای هر شرکت، صورت‌های مالی سالانه/فصلی/ماهانه با تاریخ انتشار، حسابرسی‌شده یا نشده، تلفیقی یا جداگانه و اصلاحیه‌ها باید جدا نمایش داده شوند؛ عدد بدون منبع نمایش داده نمی‌شود.</div>
+      </div>
+    </section>
+
+    <section id="page-scen" class="page">
+      <h1>پیش‌بینی سناریویی</h1>
+      <div class="panel controls">
+        <label>EPS مبنا (ریال) <input id="sEps" type="number" value="2000"></label>
+        <label>P/E مبنا <input id="sPe" type="number" step="0.1" value="6"></label>
+        <label>نوع شرکت <select id="sType"><option value="exporter">صادرکننده</option><option value="importer">واردکننده</option><option value="domestic" selected>داخلی</option></select></label>
+        <label>تغییر نرخ ارز مرتبط ٪ <input id="sFx" type="number" value="15"></label>
+        <label>تورم ٪ <input id="sInf" type="number" value="35"></label>
+        <label>نرخ بهره ٪ <input id="sInt" type="number" value="25"></label>
+        <label>تغییر قیمت جهانی محصول/مواد اولیه ٪ <input id="sComm" type="number" value="10"></label>
+        <label>درجهٔ مواجهه با کالا (۰ تا ۱) <input id="sExp" type="number" step="0.1" min="0" max="1" value="0.3"></label>
+        <label>رشد فروش ٪ <input id="sSales" type="number" value="20"></label>
+        <button id="scenBtn" class="btn">محاسبهٔ سناریوها</button>
+      </div>
+      <div id="scenOut" class="panel">ورودی‌ها را تغییر دهید و محاسبه کنید. افق‌ها: ۱، ۳، ۶ ماه و ۱ و ۲ سال. این برآورد قطعی یا تضمین سود نیست.</div>
+    </section>
+
+    <section id="page-chart" class="page">
+      <h1>نمودار و تحلیل تکنیکال</h1>
+      <div class="panel">
+        <label>نماد <input id="chartSymbol" placeholder="نام نماد در حالت تست: آلفا۱"></label>
+        <select id="tf"><option value="1d">روزانه</option><option value="1w">هفتگی</option><option value="1h">یک‌ساعته</option></select>
+        <select id="rangeSel"><option>۱ ماه</option><option>۳ ماه</option><option>۶ ماه</option><option>۱ سال</option><option>۲ سال</option><option>۵ سال</option><option>۱۰ سال</option><option>۲۰ سال</option><option>۲۵ سال</option><option>کل</option></select>
+        <label><input type="checkbox" id="adj" checked> قیمت تعدیل‌شده</label>
+        <button id="chartBtn" class="btn">نمایش نمودار</button>
+        <div class="inds">
+          <label><input type="checkbox" class="ind" value="sma20" checked> SMA20</label>
+          <label><input type="checkbox" class="ind" value="ema12"> EMA12</label>
+          <label><input type="checkbox" class="ind" value="bb_up" checked> Bollinger</label>
+          <label><input type="checkbox" class="ind" value="vwap"> VWAP</label>
+          <span class="muted">RSI/MACD/ATR/ADX/OBV/MFI در دادهٔ برگشتی API محاسبه می‌شوند و در پنل زیر خلاصه می‌آیند.</span>
+        </div>
+        <div class="chart-wrap"><canvas id="chart" height="360"></canvas></div>
+        <div id="indSummary" class="muted"></div>
+        <p class="muted">حمایت/مقاومت: سقف و کف اخیر به‌صورت خط‌چین رسم می‌شود. دادهٔ درون‌روزی فقط اگر منبع واقعی برگرداند نمایش داده می‌شود.</p>
+      </div>
+    </section>
+
+    <section id="page-watch" class="page">
+      <h1>دیده‌بان شخصی و هشدار</h1>
+      <div class="panel">
+        <label>نماد <input id="wSymbol" placeholder="نماد"></label>
+        <label>حداقل قدرت خریدار <input id="wPower" type="number" step="0.1" value="2"></label>
+        <label>فاصلهٔ تکرار هشدار (دقیقه) <input id="wCool" type="number" value="15"></label>
+        <button id="watchBtn" class="btn">افزودن به دیده‌بان و ساخت هشدار</button>
+        <div id="watchList" style="margin-top:12px"></div>
+      </div>
+      <div class="panel"><h2>اعلان موبایل (Web Push)</h2><p class="muted">اعلان داخل برنامه پس از هر چرخهٔ دریافت داده ثبت می‌شود. ارسال پس‌زمینه به موبایل نیازمند کلید VAPID روی سرور است؛ محدودیت مرورگر/Android ممکن است اعلان را محدود کند. اگر داده قدیمی یا اتصال قطع باشد هشدار معاملاتی متوقف می‌شود.</p><button id="pushBtn" class="btn ghost">فعال‌سازی اعلان مرورگر</button></div>
+    </section>
+
+    <section id="page-alerts" class="page"><h1>تاریخچهٔ هشدارها</h1><div id="alertsList" class="panel">در حال دریافت…</div></section>
+
+    <section id="page-settings" class="page">
+      <h1>منابع، تقویم و تنظیمات</h1>
+      <div class="panel">
+        <label>بازهٔ دریافت (ثانیه) <input id="cfgPoll" type="number" value="45"></label>
+        <label>شروع بازار <input id="cfgOpen" type="time" value="09:00"></label>
+        <label>پایان بازار <input id="cfgClose" type="time" value="13:00"></label>
+        <label>آدرس API مجاز TSETMC <input id="cfgTsetmc" type="url" dir="ltr" placeholder="https://… (فقط سرور)"></label>
+        <label>تعطیلات (YYYY-MM-DD با کاما) <input id="cfgHolidays" dir="ltr" placeholder="1405-01-01"></label>
+        <button id="saveCfg" class="btn">ذخیره تنظیمات</button>
+        <div id="sourceTable2" style="margin-top:14px"></div>
+        <p class="muted">کلیدهای دسترسی فقط در متغیرهای محیطی امن سرور باشند. هیچ سفارش خرید/فروشی خودکار ثبت نمی‌شود. اتصال‌های نیازمند مجوز در README فهرست شده‌اند.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav" aria-label="ناوبری موبایل">
+  <button data-page="dash">داشبورد</button><button data-page="radar">رادار</button><button data-page="chart">نمودار</button><button data-page="watch">دیده‌بان</button><button data-page="alerts">هشدارها</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
